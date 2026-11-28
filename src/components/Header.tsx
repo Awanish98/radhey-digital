@@ -5,10 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
-import { MessageSquare, Phone, Menu, X, ChevronDown, Globe, Sparkles, MapPin, Zap, Code2, ArrowUpRight } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
+import { MessageSquare, Phone, Menu, X, ChevronDown, Globe, Sparkles, MapPin, Zap, Code2, ArrowUpRight, Sun, Moon } from "lucide-react";
 
 export function Header() {
   const { lang, toggleLang, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -313,6 +315,26 @@ export function Header() {
             <span>{lang === "hi" ? "English" : "हिन्दी"}</span>
           </button>
 
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to Dark Obsidian Mode" : "Switch to Daylight Mode"}
+            title={theme === "light" ? (lang === "hi" ? "डार्क थीम करें" : "Dark Mode") : (lang === "hi" ? "लाइट थीम करें" : "Light Mode")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-surface-highlight bg-surface-card hover:bg-surface-elevated text-xs font-semibold text-text-primary transition-all hover:border-emerald/40 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none"
+          >
+            {theme === "light" ? (
+              <>
+                <Moon className="size-3.5 text-text-muted" />
+                <span className="hidden xl:inline">{lang === "hi" ? "डार्क" : "Dark"}</span>
+              </>
+            ) : (
+              <>
+                <Sun className="size-3.5 text-amber" />
+                <span className="hidden xl:inline">{lang === "hi" ? "लाइट" : "Light"}</span>
+              </>
+            )}
+          </button>
+
           {/* WhatsApp Action Button */}
           <a
             href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20a%20free%20audit%20for%20my%20business."
@@ -325,8 +347,20 @@ export function Header() {
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile Header Controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg border border-surface-border bg-surface-card text-text-primary hover:border-emerald/40 transition-colors"
+            aria-label={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+            title={theme === "light" ? "Dark Mode" : "Light Mode"}
+          >
+            {theme === "light" ? (
+              <Moon className="size-4 text-text-muted" />
+            ) : (
+              <Sun className="size-4 text-amber" />
+            )}
+          </button>
           <button
             onClick={toggleLang}
             className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-card text-xs font-bold text-text-primary"
@@ -459,6 +493,20 @@ export function Header() {
           </div>
 
           <div className="pt-4 border-t border-surface-border flex flex-col gap-3">
+            {/* Mobile Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              className="w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl border border-surface-border bg-surface-card text-text-primary font-semibold text-xs hover:border-emerald/40 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                {theme === "light" ? <Moon className="size-4 text-text-muted" /> : <Sun className="size-4 text-amber" />}
+                <span>{theme === "light" ? (lang === "hi" ? "डार्क थीम चालू करें" : "Switch to Dark Mode") : (lang === "hi" ? "डेलाइट थीम चालू करें" : "Switch to Daylight Mode")}</span>
+              </span>
+              <span className="text-[11px] font-bold text-emerald">
+                {theme === "light" ? "Dark" : "Light"}
+              </span>
+            </button>
+
             <a
               href="https://jordan9.netlify.app/"
               target="_blank"

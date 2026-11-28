@@ -3,11 +3,110 @@
 @tailwind utilities;
 
 :root {
-  --background: #080D0B;
-  --foreground: #F8FAF9;
-  --emerald-primary: #10B981;
-  --emerald-dark: #071D17;
-  --mint-accent: #34D399;
+  /* Daylight / Light Theme (DEFAULT) */
+  --color-obsidian-bg: 248 250 249;          /* #F8FAF9 crisp warm-ivory daylight canvas */
+  --color-obsidian-text: 6 26 20;            /* #061A14 deep obsidian text for buttons */
+  --color-obsidian-50: 241 245 243;
+  --color-obsidian-100: 235 241 238;
+  --color-obsidian-200: 226 234 230;
+  --color-obsidian-300: 203 216 210;
+  --color-obsidian-900: 248 250 249;
+  --color-obsidian-950: 241 245 243;         /* Elegant light surface for footer */
+
+  --color-surface: 248 250 249;              /* #F8FAF9 */
+  --color-surface-card: 255 255 255;         /* #FFFFFF pure elevated crisp white card */
+  --color-surface-elevated: 241 245 243;     /* #F1F5F3 clean secondary surface/inputs */
+  --color-surface-border: 226 232 240;       /* #E2E8F0 subtle card border */
+  --color-surface-highlight: 203 213 225;    /* #CBD5E1 stronger border */
+
+  --color-text-primary: 15 23 42;            /* #0F172A rich deep slate/black text */
+  --color-text-muted: 51 65 85;              /* #334155 high-contrast dark slate */
+  --color-text-dim: 100 116 139;             /* #64748B clean readable tertiary text */
+
+  --color-emerald: 16 185 129;               /* #10B981 vibrant emerald */
+  --color-emerald-dark: 236 253 245;         /* #ECFDF5 light minty tint */
+  --color-emerald-subtle: 240 253 244;       /* #F0FDF4 */
+
+  --color-mint: 5 150 105;                   /* #059669 readable deep emerald on light background */
+  --color-mint-soft: 4 120 87;               /* #047857 */
+  --color-mint-accent: 6 95 70;              /* #065F46 */
+
+  --color-amber: 217 119 6;                  /* #D97706 crisp saffron/amber */
+  --color-amber-light: 245 158 11;
+
+  --bg-radial-gradients: 
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 85% 25%, rgba(217, 119, 6, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 10% 70%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+
+  --grid-line-color: rgba(0, 0, 0, 0.035);
+  --dot-color: rgba(16, 185, 129, 0.16);
+
+  --glass-panel-bg: rgba(255, 255, 255, 0.9);
+  --glass-panel-elevated-bg: rgba(255, 255, 255, 0.97);
+
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  --card-elevated-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+
+  --scrollbar-track: #F1F5F3;
+  --scrollbar-thumb: #CBD5E1;
+
+  --selection-bg: rgba(16, 185, 129, 0.22);
+  --selection-text: #065F46;
+}
+
+.dark {
+  /* Obsidian / Dark Theme */
+  --color-obsidian-bg: 8 13 11;              /* #080D0B */
+  --color-obsidian-text: 8 13 11;            /* #080D0B */
+  --color-obsidian-50: 26 38 33;
+  --color-obsidian-100: 20 31 26;
+  --color-obsidian-200: 15 24 20;
+  --color-obsidian-300: 11 18 15;
+  --color-obsidian-900: 8 13 11;
+  --color-obsidian-950: 4 7 6;
+
+  --color-surface: 13 22 18;                 /* #0D1612 */
+  --color-surface-card: 15 26 21;            /* #0F1A15 */
+  --color-surface-elevated: 18 30 25;        /* #121E19 */
+  --color-surface-border: 24 40 33;          /* #182821 */
+  --color-surface-highlight: 34 57 47;       /* #22392F */
+
+  --color-text-primary: 255 255 255;         /* #FFFFFF */
+  --color-text-muted: 203 213 225;           /* #CBD5E1 */
+  --color-text-dim: 148 163 184;             /* #94A3B8 */
+
+  --color-emerald: 16 185 129;               /* #10B981 */
+  --color-emerald-dark: 7 29 23;             /* #071D17 */
+  --color-emerald-subtle: 13 44 36;          /* #0D2C24 */
+
+  --color-mint: 52 211 153;                  /* #34D399 */
+  --color-mint-soft: 110 231 183;            /* #6EE7B7 */
+  --color-mint-accent: 167 243 208;          /* #A7F3D0 */
+
+  --color-amber: 245 158 11;                 /* #F59E0B */
+  --color-amber-light: 251 191 36;
+
+  --bg-radial-gradients: 
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 65%),
+    radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 100% 60%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 0% 80%, rgba(52, 211, 153, 0.05) 0%, transparent 50%);
+
+  --grid-line-color: rgba(255, 255, 255, 0.025);
+  --dot-color: rgba(16, 185, 129, 0.12);
+
+  --glass-panel-bg: rgba(15, 26, 21, 0.78);
+  --glass-panel-elevated-bg: rgba(18, 30, 25, 0.88);
+
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --card-elevated-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(16, 185, 129, 0.08);
+
+  --scrollbar-track: #080D0B;
+  --scrollbar-thumb: #182821;
+
+  --selection-bg: rgba(16, 185, 129, 0.25);
+  --selection-text: #34D399;
 }
 
 html {
@@ -16,28 +115,25 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: rgb(var(--color-obsidian-bg));
+  color: rgb(var(--color-text-primary));
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 65%),
-    radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 45%),
-    radial-gradient(circle at 100% 60%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 0% 80%, rgba(52, 211, 153, 0.05) 0%, transparent 50%);
+  background-image: var(--bg-radial-gradients);
+  text-rendering: optimizeLegibility;
 }
 
 /* Ambient grid & dot textures for premium depth */
 .bg-grid-ambient {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
 }
 
 .bg-dot-ambient {
-  background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -49,17 +145,17 @@ body {
 
 /* Glassmorphism helpers */
 .glass-panel {
-  background: rgba(15, 26, 21, 0.78);
+  background: var(--glass-panel-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(24, 40, 33, 0.9);
+  border: 1px solid rgb(var(--color-surface-border));
 }
 
 .glass-panel-elevated {
-  background: rgba(18, 30, 25, 0.88);
+  background: var(--glass-panel-elevated-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(34, 57, 47, 0.95);
+  border: 1px solid rgb(var(--color-surface-highlight));
 }
 
 /* Subtle glow effects */
@@ -91,10 +187,10 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080D0B;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #182821;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -103,8 +199,19 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(16, 185, 129, 0.25);
-  color: #34D399;
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* High-contrast text override for buttons and badges with text-obsidian */
+.text-obsidian {
+  color: rgb(var(--color-obsidian-text)) !important;
+}
+.text-obsidian\/70 {
+  color: rgba(var(--color-obsidian-text), 0.7) !important;
+}
+.text-obsidian\/80 {
+  color: rgba(var(--color-obsidian-text), 0.8) !important;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -113,6 +220,6 @@ body {
 }
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

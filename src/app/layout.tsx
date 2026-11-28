@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingContact } from "@/components/FloatingContact";
@@ -93,9 +94,30 @@ export default function RootLayout({
   return (
     <html
       lang="hi"
-      className={`${inter.variable} ${notoDevanagari.variable} dark scroll-smooth`}
+      className={`${inter.variable} ${notoDevanagari.variable} light scroll-smooth`}
+      suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var t = localStorage.getItem('radhey_theme');
+                  if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                  }
+                } catch(e) {
+                  document.documentElement.classList.add('light');
+                }
+              })();
+            `,
+          }}
+        />
         {/* Structured Data: LocalBusiness & Organization */}
         <script
           type="application/ld+json"
@@ -133,12 +155,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-obsidian text-text-primary font-sans antialiased selection:bg-emerald/20 selection:text-mint">
-        <LanguageProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatingContact />
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <FloatingContact />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

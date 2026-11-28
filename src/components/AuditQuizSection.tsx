@@ -174,14 +174,14 @@ export function AuditQuizSection() {
     } else if (score >= 45) {
       return {
         badge: lang === "hi" ? "मध्यम — 50% ग्राहक छूट रहे हैं" : "Moderate — Missing 50% Of Inquiries",
-        color: "text-amber-400 border-amber-400/30 bg-amber-400/10",
+        color: "text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10",
         summaryHi: "सावधान! आपकी प्रोफाइल में कुछ महत्वपूर्ण कमियां हैं (जैसे गलत पिन, कमजोर रैंकिंग या धीमा रिप्लाई)। आसपास के प्रतिद्वंदी आपके ग्राहकों को खींच रहे हैं।",
         summaryEn: "Warning! Critical gaps detected (inaccurate pin, low ranking, slow replies). Local competitors are capturing high-intent nearby customers.",
       };
     } else {
       return {
         badge: lang === "hi" ? "गंभीर स्थिति — 80% ग्राहक प्रतिस्पर्धियों के पास" : "Critical — 80% Local Leads Lost",
-        color: "text-rose-400 border-rose-400/30 bg-rose-400/10",
+        color: "text-rose-600 dark:text-rose-400 border-rose-500/30 bg-rose-500/10",
         summaryHi: "तत्काल सुधार की आवश्यकता! Google Maps और डिजिटल उपस्थिति न होने के कारण आप रोजाना दर्जनों नए ग्राहक और लाखों का कारोबार खो रहे हैं।",
         summaryEn: "Immediate action required! Without verified maps and automated replies, you are losing dozens of walking customers every week.",
       };

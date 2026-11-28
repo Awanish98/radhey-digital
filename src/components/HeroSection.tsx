@@ -123,59 +123,59 @@ export function HeroSection() {
               <div
                 role="tablist"
                 aria-label="Digital Presence Visualizer"
-                className="flex items-center justify-between p-1 bg-surface-elevated rounded-xl border border-surface-border text-xs font-semibold gap-1"
+                className="grid grid-cols-4 p-1.5 bg-surface-elevated rounded-xl border border-surface-border text-xs font-semibold gap-1"
               >
                 <button
                   role="tab"
                   aria-selected={activeTab === "audit"}
                   onClick={() => setActiveTab("audit")}
-                  className={`flex-1 py-1.5 px-1.5 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs ${
+                  className={`py-2 px-1 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${
                     activeTab === "audit"
-                      ? "bg-emerald text-obsidian font-bold shadow"
+                      ? "bg-emerald text-obsidian font-extrabold shadow"
                       : "text-text-muted hover:text-text-primary"
                   }`}
                 >
                   <Sparkles className="size-3 shrink-0" />
-                  <span className="truncate">{t.hero.auditWidget.tabTitle}</span>
+                  <span>{lang === "hi" ? "फ्री ऑडिट" : "Audit"}</span>
                 </button>
                 <button
                   role="tab"
                   aria-selected={activeTab === "maps"}
                   onClick={() => setActiveTab("maps")}
-                  className={`flex-1 py-1.5 px-1.5 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs ${
+                  className={`py-2 px-1 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${
                     activeTab === "maps"
-                      ? "bg-emerald text-obsidian font-bold shadow"
+                      ? "bg-emerald text-obsidian font-extrabold shadow"
                       : "text-text-muted hover:text-text-primary"
                   }`}
                 >
                   <MapPin className="size-3 shrink-0" />
-                  <span className="truncate">Google Maps</span>
+                  <span>{lang === "hi" ? "मैप्स" : "Maps"}</span>
                 </button>
                 <button
                   role="tab"
                   aria-selected={activeTab === "whatsapp"}
                   onClick={() => setActiveTab("whatsapp")}
-                  className={`flex-1 py-1.5 px-1.5 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs ${
+                  className={`py-2 px-1 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${
                     activeTab === "whatsapp"
-                      ? "bg-emerald text-obsidian font-bold shadow"
+                      ? "bg-emerald text-obsidian font-extrabold shadow"
                       : "text-text-muted hover:text-text-primary"
                   }`}
                 >
                   <Bot className="size-3 shrink-0" />
-                  <span className="truncate">WhatsApp AI</span>
+                  <span>{lang === "hi" ? "व्हाट्सएप" : "WhatsApp"}</span>
                 </button>
                 <button
                   role="tab"
                   aria-selected={activeTab === "ranking"}
                   onClick={() => setActiveTab("ranking")}
-                  className={`flex-1 py-1.5 px-1.5 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs ${
+                  className={`py-2 px-1 rounded-lg transition-all flex items-center justify-center gap-1 min-w-0 text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap ${
                     activeTab === "ranking"
-                      ? "bg-emerald text-obsidian font-bold shadow"
+                      ? "bg-emerald text-obsidian font-extrabold shadow"
                       : "text-text-muted hover:text-text-primary"
                   }`}
                 >
                   <TrendingUp className="size-3 shrink-0" />
-                  <span className="truncate">{lang === "hi" ? "सर्च रैंक" : "Rank"}</span>
+                  <span>{lang === "hi" ? "रैंकिंग" : "Ranking"}</span>
                 </button>
               </div>
 
@@ -183,18 +183,18 @@ export function HeroSection() {
               {activeTab === "audit" && (
                 <div className="space-y-3.5 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between pb-2 border-b border-surface-border">
-                    <span className="text-xs font-bold text-text-primary flex items-center gap-1.5">
+                    <span className="text-xs sm:text-sm font-bold text-text-primary flex items-center gap-1.5">
                       <span className="size-2 rounded-full bg-emerald animate-pulse" />
                       <span>{lang === "hi" ? "मुफ्त गूगल मैप्स व प्रोफाइल ऑडिट" : "Free 60-Second Business Audit"}</span>
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald/15 text-emerald font-bold border border-emerald/20">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald/15 text-emerald font-bold border border-emerald/20">
                       100% Free
                     </span>
                   </div>
 
                   <form onSubmit={handleAuditClick} className="space-y-3">
                     <div>
-                      <label className="block text-[11px] font-semibold text-text-muted mb-1">
+                      <label className="block text-xs font-bold text-text-primary mb-1.5">
                         {lang === "hi" ? "दुकान / बिज़नेस का नाम" : "Business Name"}
                       </label>
                       <input
@@ -202,12 +202,12 @@ export function HeroSection() {
                         value={auditName}
                         onChange={(e) => setAuditName(e.target.value)}
                         placeholder={t.hero.auditWidget.inputPlaceholder}
-                        className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-highlight text-text-primary text-xs focus:outline-none focus:border-emerald placeholder:text-text-dim"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-highlight text-text-primary text-xs sm:text-sm focus:outline-none focus:border-emerald placeholder:text-text-dim"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-text-muted mb-1">
+                      <label className="block text-xs font-bold text-text-primary mb-1.5">
                         {lang === "hi" ? "शहर / क्षेत्र (City / Locality)" : "City / Locality"}
                       </label>
                       <input
@@ -215,20 +215,20 @@ export function HeroSection() {
                         value={auditCity}
                         onChange={(e) => setAuditCity(e.target.value)}
                         placeholder={t.hero.auditWidget.cityPlaceholder}
-                        className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-highlight text-text-primary text-xs focus:outline-none focus:border-emerald placeholder:text-text-dim"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-highlight text-text-primary text-xs sm:text-sm focus:outline-none focus:border-emerald placeholder:text-text-dim"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-3 rounded-xl bg-emerald hover:bg-emerald/90 text-obsidian font-extrabold text-xs shadow-lg transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
+                      className="w-full py-3.5 rounded-xl bg-emerald hover:bg-emerald/90 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
                     >
                       <MessageSquare className="size-4" />
                       <span>{t.hero.auditWidget.btnText}</span>
                     </button>
                   </form>
 
-                  <p className="text-[10px] text-text-dim text-center">
+                  <p className="text-xs text-text-muted text-center leading-relaxed">
                     {lang === "hi"
                       ? "फाउंडर अवनीश कुमार आपको व्हाट्सएप पर सीधे ऑडिट रिपोर्ट भेजेंगे।"
                       : "Report delivered directly to your WhatsApp by founder Awanish Kumar."}
@@ -255,14 +255,14 @@ export function HeroSection() {
                         </p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald/15 text-emerald text-[11px] font-bold border border-emerald/20">
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald/15 text-emerald text-xs font-bold border border-emerald/20">
                       {lang === "hi" ? "सत्यापित" : "Verified"}
                     </span>
                   </div>
 
                   {/* Rating Stars */}
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-surface-elevated/70 border border-surface-border text-xs">
-                    <div className="flex text-amber-400">
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-surface-elevated/70 border border-surface-border text-xs sm:text-sm">
+                    <div className="flex text-amber">
                       {"★".repeat(5)}
                     </div>
                     <span className="font-bold text-text-primary">4.9</span>
@@ -274,16 +274,16 @@ export function HeroSection() {
                   {/* Real-time Indicators */}
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <div className="p-3 rounded-xl bg-surface-elevated border border-surface-border space-y-1">
-                      <span className="text-[11px] text-text-muted block">{lang === "hi" ? "मैप्स स्टेटस" : "Maps Status"}</span>
-                      <span className="text-xs font-bold text-mint flex items-center gap-1">
-                        <Navigation className="size-3 text-emerald" />
+                      <span className="text-xs text-text-muted block font-medium">{lang === "hi" ? "मैप्स स्टेटस" : "Maps Status"}</span>
+                      <span className="text-xs sm:text-sm font-bold text-mint flex items-center gap-1">
+                        <Navigation className="size-3.5 text-emerald" />
                         {lang === "hi" ? "सटीक गेट पिन" : "Doorstep Pin"}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-surface-elevated border border-surface-border space-y-1">
-                      <span className="text-[11px] text-text-muted block">{lang === "hi" ? "ग्राहक कनेक्ट" : "Direct Connect"}</span>
-                      <span className="text-xs font-bold text-emerald flex items-center gap-1">
-                        <Phone className="size-3 text-emerald" />
+                      <span className="text-xs text-text-muted block font-medium">{lang === "hi" ? "ग्राहक कनेक्ट" : "Direct Connect"}</span>
+                      <span className="text-xs sm:text-sm font-bold text-emerald flex items-center gap-1">
+                        <Phone className="size-3.5 text-emerald" />
                         {lang === "hi" ? "वन-टैप कॉल" : "1-Tap Calls"}
                       </span>
                     </div>
@@ -291,13 +291,13 @@ export function HeroSection() {
 
                   {/* Inclusions */}
                   <div className="space-y-2 text-xs text-text-muted">
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated/40">
-                      <span>{lang === "hi" ? "साइनबोर्ड फोटो व सही पता" : "Signboard Photo & Exact Address"}</span>
-                      <span className="text-emerald font-semibold">✓ {lang === "hi" ? "सेट" : "Set"}</span>
+                    <div className="flex items-center justify-between p-2.5 rounded-lg bg-surface-elevated/60">
+                      <span className="font-medium">{lang === "hi" ? "साइनबोर्ड फोटो व सही पता" : "Signboard Photo & Exact Address"}</span>
+                      <span className="text-emerald font-bold">✓ {lang === "hi" ? "सेट" : "Set"}</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-elevated/40">
-                      <span>{lang === "hi" ? "खुलने व बंद होने का समय" : "Official Opening Hours"}</span>
-                      <span className="text-emerald font-semibold">✓ {lang === "hi" ? "अपडेटेड" : "Updated"}</span>
+                    <div className="flex items-center justify-between p-2.5 rounded-lg bg-surface-elevated/60">
+                      <span className="font-medium">{lang === "hi" ? "खुलने व बंद होने का समय" : "Official Opening Hours"}</span>
+                      <span className="text-emerald font-bold">✓ {lang === "hi" ? "अपडेटेड" : "Updated"}</span>
                     </div>
                   </div>
                 </div>
@@ -309,27 +309,27 @@ export function HeroSection() {
                   <div className="flex items-center justify-between pb-3 border-b border-surface-border">
                     <div className="flex items-center gap-2">
                       <div className="size-3 rounded-full bg-emerald animate-ping" />
-                      <span className="text-xs font-bold text-text-primary">WhatsApp AI Auto-Responder</span>
+                      <span className="text-xs sm:text-sm font-bold text-text-primary">WhatsApp AI Auto-Responder</span>
                     </div>
-                    <span className="text-[11px] text-mint font-semibold">24/7 Active</span>
+                    <span className="text-xs text-mint font-bold">24/7 Active</span>
                   </div>
 
                   {/* Simulated Chat Bubble */}
-                  <div className="space-y-2.5 text-xs font-sans">
-                    <div className="bg-surface-elevated p-2.5 rounded-2xl rounded-tl-none border border-surface-border max-w-[85%] text-text-muted">
-                      <span className="text-[10px] text-text-muted block font-mono">Customer • 10:42 PM</span>
+                  <div className="space-y-2.5 text-xs sm:text-sm font-sans">
+                    <div className="bg-surface-elevated p-3 rounded-2xl rounded-tl-none border border-surface-border max-w-[85%] text-text-primary">
+                      <span className="text-xs text-text-muted block font-mono mb-0.5">Customer • 10:42 PM</span>
                       {lang === "hi" ? "नमस्ते, क्या कल आपकी दुकान खुली है?" : "Hello, is your shop open tomorrow?"}
                     </div>
 
-                    <div className="bg-emerald/15 p-2.5 rounded-2xl rounded-tr-none border border-emerald/30 max-w-[90%] ml-auto text-text-primary">
-                      <span className="text-[10px] text-emerald block font-mono">Radhey Digital Bot • Instant</span>
+                    <div className="bg-emerald/15 p-3 rounded-2xl rounded-tr-none border border-emerald/30 max-w-[90%] ml-auto text-text-primary">
+                      <span className="text-xs text-emerald block font-mono font-bold mb-0.5">Radhey Digital Bot • Instant</span>
                       {lang === "hi"
                         ? "जी हाँ! हमारी दुकान सुबह 9:00 से रात 9:00 तक खुली रहती है। लोकेशन लिंक: maps.google.com/..."
                         : "Yes! Open from 9:00 AM to 9:00 PM. Tap below for doorstep GPS directions."}
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-surface-elevated text-xs text-text-muted flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-surface-elevated text-xs sm:text-sm text-text-muted flex items-center justify-between">
                     <span>{lang === "hi" ? "स्वचालित ग्राहक रिकॉर्ड (Google Sheets)" : "Automated Inquiries Synced"}</span>
                     <span className="text-emerald font-bold">100% Live</span>
                   </div>
@@ -340,25 +340,25 @@ export function HeroSection() {
               {activeTab === "ranking" && (
                 <div className="space-y-3 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between pb-3 border-b border-surface-border">
-                    <div className="flex items-center gap-2 text-xs font-bold text-text-primary">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-text-primary">
                       <Search className="size-3.5 text-emerald" />
                       <span>{lang === "hi" ? "गूगल लोकल 3-पैक सर्च" : "Google Local 3-Pack Results"}</span>
                     </div>
-                    <span className="text-[11px] text-emerald font-bold">Rank #1</span>
+                    <span className="text-xs text-emerald font-bold">Rank #1</span>
                   </div>
 
                   {/* Ranking item simulate */}
-                  <div className="p-3 rounded-xl bg-emerald/10 border border-emerald/30 space-y-1.5">
+                  <div className="p-3.5 rounded-xl bg-emerald/10 border border-emerald/30 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-text-primary">
+                      <span className="text-xs sm:text-sm font-bold text-text-primary">
                         {lang === "hi" ? "आपकी दुकान (Your Store)" : "Your Business Listing"}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-emerald text-obsidian font-bold">#1 Local</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald text-obsidian font-extrabold">#1 Local</span>
                     </div>
-                    <p className="text-[11px] text-text-muted">
+                    <p className="text-xs text-text-muted">
                       {lang === "hi" ? "सर्च कीवर्ड: 'शॉप नियर मी', 'बेस्ट सर्विस'" : "Keywords: 'Near me', local vicinity search"}
                     </p>
-                    <div className="flex items-center gap-2 text-[11px] text-mint font-semibold pt-1">
+                    <div className="flex items-center gap-2 text-xs text-mint font-semibold pt-1">
                       <span>✓ 0.8 km distance</span>
                       <span>•</span>
                       <span>✓ Open now</span>
@@ -367,9 +367,9 @@ export function HeroSection() {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-surface-elevated text-xs text-text-muted flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-surface-elevated text-xs sm:text-sm text-text-muted flex items-center justify-between">
                     <span>{lang === "hi" ? "कस्टमर कॉल्स में वृद्धि" : "Increase in Phone Calls"}</span>
-                    <span className="text-mint font-extrabold">+240%</span>
+                    <span className="text-mint font-extrabold text-sm">+240%</span>
                   </div>
                 </div>
               )}

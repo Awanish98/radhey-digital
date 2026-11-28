@@ -33,7 +33,7 @@ export const hi = {
       speedSub: "24-48 घंटे में सेटअप",
     },
     auditWidget: {
-      tabTitle: "फ्री ऑडिट चेक",
+      tabTitle: "फ्री ऑडिट",
       inputPlaceholder: "दुकान/बिज़नेस का नाम (उदा. रमेश स्वीट्स)",
       cityPlaceholder: "शहर का नाम (उदा. गोरखपुर, लखनऊ)",
       btnText: "व्हाट्सएप पर रिपोर्ट पाएं",
