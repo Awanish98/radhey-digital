@@ -243,9 +243,22 @@ export function AuditQuizSection() {
               {/* Progress bar */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold text-text-muted">
-                  <span>
-                    {lang === "hi" ? `सवाल ${currentStep + 1} / 4` : `Question ${currentStep + 1} of 4`}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {currentStep > 0 && (
+                      <button
+                        onClick={() => {
+                          setCurrentStep(currentStep - 1);
+                          setAnswers(answers.slice(0, -1));
+                        }}
+                        className="text-text-muted hover:text-emerald text-xs font-medium flex items-center gap-1 transition-colors px-1.5 py-0.5 rounded hover:bg-surface-elevated"
+                      >
+                        ← {lang === "hi" ? "पिछला सवाल" : "Previous"}
+                      </button>
+                    )}
+                    <span>
+                      {lang === "hi" ? `सवाल ${currentStep + 1} / 4` : `Question ${currentStep + 1} of 4`}
+                    </span>
+                  </div>
                   <span className="text-emerald font-mono">
                     {Math.round(((currentStep + 1) / QUESTIONS.length) * 100)}%
                   </span>
@@ -294,8 +307,8 @@ export function AuditQuizSection() {
             <div className="rounded-3xl border border-surface-highlight bg-surface-card/95 backdrop-blur-2xl p-6 sm:p-10 shadow-2xl space-y-7 animate-in fade-in duration-300">
               {/* Score Header */}
               <div className="text-center space-y-3">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${verdict.color}">
-                  <Award className="size-4" />
+                <div className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border ${verdict.color}`}>
+                  <Award className="size-4 shrink-0" />
                   <span>{verdict.badge}</span>
                 </div>
 

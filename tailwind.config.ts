@@ -44,9 +44,14 @@ const config: Config = {
           highlight: "#22392F",
         },
         text: {
-          primary: "#F8FAF9",
-          muted: "#AEC0B8",
-          dim: "#8CA097",
+          primary: "#FFFFFF",
+          muted: "#CBD5E1",
+          dim: "#94A3B8",
+        },
+        amber: {
+          DEFAULT: "#F59E0B",
+          light: "#FBBF24",
+          glow: "rgba(245, 158, 11, 0.25)",
         },
       },
       fontFamily: {

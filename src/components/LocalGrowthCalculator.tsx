@@ -232,7 +232,7 @@ export function LocalGrowthCalculator() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               <input
                 id="calls-slider"
                 type="range"
@@ -248,6 +248,27 @@ export function LocalGrowthCalculator() {
                 <span>50 {lang === "hi" ? "मध्यम" : "Avg"}</span>
                 <span>100+ {lang === "hi" ? "व्यस्त" : "High"}</span>
                 <span>150 {lang === "hi" ? "अधिकतम" : "Max"}</span>
+              </div>
+
+              {/* Quick preset chips for rapid 1-tap calculation on touch screens */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="text-[11px] text-text-muted font-medium">
+                  {lang === "hi" ? "त्वरित चयन:" : "Quick Select:"}
+                </span>
+                {[10, 25, 50, 75, 100, 150].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setCurrentCalls(preset)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-all active:scale-95 ${
+                      currentCalls === preset
+                        ? "bg-emerald text-obsidian shadow-sm"
+                        : "bg-surface-card border border-surface-border text-text-muted hover:border-emerald/40 hover:text-text-primary"
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                ))}
               </div>
             </div>
           </div>

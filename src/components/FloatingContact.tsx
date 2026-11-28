@@ -36,13 +36,22 @@ export function FloatingContact() {
 
   return (
     <>
-      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 pb-[env(safe-area-inset-bottom)] z-50 flex flex-col items-end gap-2.5 pointer-events-none">
-        {/* Animated Teaser Bubble for AI Assistant */}
+      {/* Mobile backdrop overlay to tap-to-close AI chat */}
+      {isAiOpen && (
+        <div
+          onClick={() => setIsAiOpen(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 sm:hidden transition-opacity"
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 pb-[env(safe-area-inset-bottom)] z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+        {/* Animated Teaser Bubble for AI Assistant (only when closed) */}
         {showAiTeaser && !isAiOpen && (
           <div className="pointer-events-auto max-w-[260px] sm:max-w-[290px] p-3 rounded-2xl bg-surface-elevated/95 border border-emerald/40 text-text-primary text-xs shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2 duration-300 relative">
             <button
               onClick={() => setShowAiTeaser(false)}
-              className="absolute -top-2 -left-2 size-5 rounded-full bg-surface-card border border-surface-border text-text-muted hover:text-text-primary flex items-center justify-center text-[10px]"
+              className="absolute -top-2 -right-2 size-5 rounded-full bg-surface-card border border-surface-border text-text-muted hover:text-text-primary flex items-center justify-center text-[10px] shadow"
               aria-label="Dismiss Teaser"
             >
               ✕
@@ -71,47 +80,52 @@ export function FloatingContact() {
           </div>
         )}
 
-        {/* Scroll to Top */}
-        {showScrollTop && (
-          <button
-            onClick={scrollToTop}
-            className="pointer-events-auto p-2.5 rounded-full bg-surface-elevated/95 border border-surface-highlight text-text-muted hover:text-emerald shadow-xl transition-all hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md"
-            aria-label="Scroll to Top"
-          >
-            <ArrowUp className="size-4" />
-          </button>
+        {/* Floating actions: ONLY show when AI is closed to prevent any overlap with the chat input */}
+        {!isAiOpen && (
+          <>
+            {/* Scroll to Top */}
+            {showScrollTop && (
+              <button
+                onClick={scrollToTop}
+                className="pointer-events-auto p-2.5 rounded-full bg-surface-elevated/95 border border-surface-highlight text-text-muted hover:text-emerald shadow-xl transition-all hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md"
+                aria-label="Scroll to Top"
+              >
+                <ArrowUp className="size-4" />
+              </button>
+            )}
+
+            {/* Direct Phone Call Button */}
+            <a
+              href="tel:+919415848436"
+              aria-label="Call Founder Awanish Kumar at +91 94158 48436"
+              className="pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-card/95 border border-surface-highlight text-text-primary text-xs font-semibold shadow-xl hover:bg-surface-elevated transition-all hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md hover:border-emerald/40"
+              title="Call Founder Awanish Kumar (+91 94158 48436)"
+            >
+              <Phone className="size-3.5 text-emerald shrink-0" />
+              <span className="hidden sm:inline font-mono">+91 94158 48436</span>
+            </a>
+
+            {/* Floating WhatsApp Action Pill */}
+            <a
+              href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20grow%20my%20business%20online."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pointer-events-auto group relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-surface-card/95 border border-emerald/40 text-text-primary hover:border-emerald hover:text-mint text-xs sm:text-xs font-bold shadow-xl transition-all transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md"
+              aria-label="Chat on WhatsApp with Founder Awanish Kumar"
+            >
+              <MessageSquare className="size-3.5 text-emerald shrink-0" />
+              <span>{lang === "hi" ? "व्हाट्सएप चैट" : "WhatsApp"}</span>
+            </a>
+          </>
         )}
 
-        {/* Direct Phone Call Button */}
-        <a
-          href="tel:+919415848436"
-          aria-label="Call Founder Awanish Kumar at +91 94158 48436"
-          className="pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-card/95 border border-surface-highlight text-text-primary text-xs font-semibold shadow-xl hover:bg-surface-elevated transition-all hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md hover:border-emerald/40"
-          title="Call Founder Awanish Kumar (+91 94158 48436)"
-        >
-          <Phone className="size-3.5 text-emerald shrink-0" />
-          <span className="hidden sm:inline font-mono">+91 94158 48436</span>
-        </a>
-
-        {/* Floating WhatsApp Action Pill */}
-        <a
-          href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20grow%20my%20business%20online."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pointer-events-auto group relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-surface-card/95 border border-emerald/40 text-text-primary hover:border-emerald hover:text-mint text-xs sm:text-xs font-bold shadow-xl transition-all transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none backdrop-blur-md"
-          aria-label="Chat on WhatsApp with Founder Awanish Kumar"
-        >
-          <MessageSquare className="size-3.5 text-emerald shrink-0" />
-          <span>{lang === "hi" ? "व्हाट्सएप चैट" : "WhatsApp"}</span>
-        </a>
-
-        {/* Interactive Radhey AI Sahayak Trigger Button */}
+        {/* Interactive Radhey AI Sahayak Trigger Button (hidden on mobile when chat is open since chat has its own close button) */}
         <button
           onClick={() => (isAiOpen ? setIsAiOpen(false) : handleOpenAi())}
           aria-label={isAiOpen ? "Close AI Helper" : "Open Radhey AI Helper"}
           className={`pointer-events-auto group relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full font-extrabold text-xs sm:text-sm shadow-[0_4px_25px_rgba(16,185,129,0.35)] transition-all transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none ${
             isAiOpen
-              ? "bg-surface-elevated border border-emerald/50 text-emerald"
+              ? "hidden sm:flex bg-surface-elevated border border-emerald/50 text-emerald"
               : "bg-emerald text-obsidian hover:bg-emerald/90"
           }`}
         >
