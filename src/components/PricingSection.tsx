@@ -24,19 +24,15 @@ export function PricingSection() {
           </p>
         </div>
 
-        {/* 3 Pricing Cards */}
+        {/* 3 Growth Plan Cards */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {/* Card 1: Starter Setup (₹500) */}
+          {/* Card 1: Starter Setup */}
           <div className="p-8 rounded-3xl bg-surface-card border border-surface-border hover:border-emerald/30 transition-all flex flex-col justify-between space-y-6 shadow-xl">
             <div className="space-y-4">
               <div>
                 <h3 className="text-xl font-bold text-text-primary">{t.pricing.starter.name}</h3>
-                <p className="text-xs text-text-muted mt-1">{t.pricing.starter.desc}</p>
-              </div>
-
-              <div className="flex items-baseline gap-2 pt-2">
-                <span className="text-4xl font-extrabold text-text-primary">{t.pricing.starter.price}</span>
-                <span className="text-xs text-text-dim">{t.pricing.starter.type}</span>
+                <p className="text-xs text-mint font-semibold mt-1">{t.pricing.starter.type}</p>
+                <p className="text-xs text-text-muted mt-2 leading-relaxed">{t.pricing.starter.desc}</p>
               </div>
 
               <div className="pt-4 border-t border-surface-border space-y-2.5">
@@ -66,7 +62,7 @@ export function PricingSection() {
 
             <div className="pt-4">
               <a
-                href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20order%20the%20Starter%20Setup%20(₹500)."
+                href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20discuss%20the%20Starter%20Setup%20Plan%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3.5 px-4 rounded-xl border border-emerald/30 bg-surface-elevated hover:bg-emerald hover:text-obsidian text-emerald font-bold text-xs transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none active:scale-[0.98]"
@@ -77,7 +73,7 @@ export function PricingSection() {
             </div>
           </div>
 
-          {/* Card 2: Full Business Setup & Growth (₹999) - Featured */}
+          {/* Card 2: Full Business Setup & Growth - Featured */}
           <div className="p-8 rounded-3xl bg-surface-elevated border-2 border-emerald relative flex flex-col justify-between space-y-6 shadow-2xl scale-100 lg:scale-105 z-10">
             {/* Popular Badge */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald text-obsidian text-xs font-extrabold uppercase tracking-wider shadow-lg flex items-center gap-1.5">
@@ -88,12 +84,8 @@ export function PricingSection() {
             <div className="space-y-4">
               <div>
                 <h3 className="text-xl font-bold text-text-primary">{t.pricing.growth.name}</h3>
-                <p className="text-xs text-mint mt-1">{t.pricing.growth.desc}</p>
-              </div>
-
-              <div className="flex items-baseline gap-2 pt-2">
-                <span className="text-4xl font-extrabold text-mint">{t.pricing.growth.price}</span>
-                <span className="text-xs text-text-muted">{t.pricing.growth.type}</span>
+                <p className="text-xs text-mint font-semibold mt-1">{t.pricing.growth.type}</p>
+                <p className="text-xs text-text-muted mt-2 leading-relaxed">{t.pricing.growth.desc}</p>
               </div>
 
               <div className="pt-4 border-t border-surface-border space-y-2.5">
@@ -123,7 +115,7 @@ export function PricingSection() {
 
             <div className="pt-4">
               <a
-                href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20order%20the%20Full%20Business%20Growth%20Plan%20(₹999)."
+                href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20discuss%20the%20Full%20Business%20Growth%20Plan%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-4 px-4 rounded-xl bg-emerald hover:bg-emerald/90 text-obsidian font-extrabold text-sm shadow-xl transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-emerald focus-visible:outline-none"
@@ -134,17 +126,13 @@ export function PricingSection() {
             </div>
           </div>
 
-          {/* Card 3: Custom Website & AI (Quote) */}
+          {/* Card 3: Custom Website & AI Solutions */}
           <div className="p-8 rounded-3xl bg-surface-card border border-surface-border hover:border-emerald/30 transition-all flex flex-col justify-between space-y-6 shadow-xl">
             <div className="space-y-4">
               <div>
                 <h3 className="text-xl font-bold text-text-primary">{t.pricing.custom.name}</h3>
-                <p className="text-xs text-text-muted mt-1">{t.pricing.custom.desc}</p>
-              </div>
-
-              <div className="flex items-baseline gap-2 pt-2">
-                <span className="text-3xl font-extrabold text-text-primary">{t.pricing.custom.price}</span>
-                <span className="text-xs text-text-dim">{t.pricing.custom.type}</span>
+                <p className="text-xs text-mint font-semibold mt-1">{t.pricing.custom.type}</p>
+                <p className="text-xs text-text-muted mt-2 leading-relaxed">{t.pricing.custom.desc}</p>
               </div>
 
               <div className="pt-4 border-t border-surface-border space-y-2.5">
@@ -172,11 +160,11 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* Pricing Transparency Statement */}
+        {/* Commitment Statement */}
         <div className="mt-12 text-center text-xs text-text-dim max-w-2xl mx-auto">
           {lang === "hi"
-            ? "नोट: गूगल प्रोफाइल वेरिफिकेशन पूरी तरह गूगल द्वारा नियंत्रित है। Radhey Digital किसी भी सरकारी या गूगल शुल्क का दावा नहीं करता।"
-            : "Note: Google profile verification is strictly controlled by Google. Radhey Digital provides professional technical configuration and optimization."}
+            ? "नोट: प्रत्येक योजना आपकी दुकान या क्लिनिक की विशिष्ट आवश्यकताओं के अनुसार तैयार की जाती है। गूगल प्रोफाइल वेरिफिकेशन पूरी तरह आधिकारिक नियमों के तहत की जाती है।"
+            : "Note: Each plan is customized to your business goals. Google profile verification adheres strictly to official Google guidelines."}
         </div>
       </div>
     </section>

@@ -103,7 +103,7 @@ export function TestimonialsSection() {
           </h3>
           <p className="text-xs sm:text-sm text-text-muted max-w-xl mx-auto">
             {lang === "hi"
-              ? "शुरुआती जांच और परामर्श बिल्कुल फ्री है। कोई अग्रिम फीस नहीं।"
+              ? "शुरुआती जांच और परामर्श बिल्कुल निःशुल्क है। सीधा फाउंडर अवनीश कुमार से मार्गदर्शन पाएं।"
               : "Initial audit and doorstep GPS verification guidance is 100% free with founder Awanish Kumar."}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -123,7 +123,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-text-muted">
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-emerald" />
-                <span>{lang === "hi" ? "पारदर्शी तय फीस (₹500 से)" : "Fixed Pricing (From ₹500)"}</span>
+                <span>{lang === "hi" ? "अनुकूलित कार्य योजना" : "Tailored Action Plans"}</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-emerald" />

@@ -15,7 +15,7 @@ export function TrustSection() {
   };
 
   const statBadges = [
-    lang === "hi" ? "तय मूल्य" : "Zero Hidden Fees",
+    lang === "hi" ? "अनुकूलित योजना" : "Tailored Plans",
     lang === "hi" ? "सीधा फाउंडर" : "Direct Founder",
     lang === "hi" ? "24-48 घंटे" : "24-48h Speed",
     lang === "hi" ? "100% सटीक" : "Total Accuracy",

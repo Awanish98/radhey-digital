@@ -123,7 +123,7 @@ export default function RootLayout({
                 "@type": "Country",
                 name: "India",
               },
-              priceRange: "₹500 - ₹999+",
+              priceRange: "Contact for Consultation",
               openingHours: "Mo-Sa 09:00-21:00",
               sameAs: [
                 "https://wa.me/919415848436",

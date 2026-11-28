@@ -91,7 +91,7 @@ export function HeroSection() {
             <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 text-xs text-text-muted">
               <div className="flex items-center gap-1.5">
                 <CheckCircle className="size-4 text-emerald shrink-0" />
-                <span>{lang === "hi" ? "पारदर्शी फीस ₹500 से शुरू" : "Transparent Plans From ₹500"}</span>
+                <span>{lang === "hi" ? "100% व्यक्तिगत कार्य योजना" : "Tailored Business Strategy"}</span>
               </div>
               <span className="text-surface-highlight hidden sm:inline">•</span>
               <div className="flex items-center gap-1.5">
@@ -103,7 +103,7 @@ export function HeroSection() {
               <span className="text-surface-highlight hidden sm:inline">•</span>
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="size-4 text-emerald shrink-0" />
-                <span>{lang === "hi" ? "100% संतोष या कोई चार्ज नहीं" : "100% Genuine Work Guarantee"}</span>
+                <span>{lang === "hi" ? "100% प्रामाणिक कार्य संकल्प" : "100% Genuine Work Guarantee"}</span>
               </div>
             </div>
           </div>

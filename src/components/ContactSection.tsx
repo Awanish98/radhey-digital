@@ -227,8 +227,8 @@ export function ContactSection() {
                 </div>
                 <p className="text-xs text-text-muted leading-relaxed">
                   {lang === "hi"
-                    ? "शुरुआती बिजनेस ऑडिट 100% मुफ्त है। काम शुरू करने से पहले आपको स्पष्ट प्रस्ताव दिया जाता है। कोई अग्रिम धोखाधड़ी नहीं।"
-                    : "Initial business audit is 100% free. Clear proposal before any payment. Guaranteed official compliance."}
+                    ? "शुरुआती बिजनेस ऑडिट 100% मुफ्त है। काम शुरू करने से पहले आपको स्पष्ट कार्य योजना दी जाती है। 100% प्रामाणिक कार्य।"
+                    : "Initial business audit is 100% free. Clear action plan before starting. Guaranteed official compliance."}
                 </p>
               </div>
             </div>
@@ -493,8 +493,8 @@ export function ContactSection() {
                         className="w-full px-3.5 py-3 rounded-xl bg-surface-elevated border border-surface-highlight text-text-primary text-sm focus:outline-none focus:border-emerald focus:ring-1 focus:ring-emerald/40 transition-all"
                       >
                         <option value="Google Business Profile">{lang === "hi" ? "Google Maps / GBP सेटअप" : "Google Business Profile"}</option>
-                        <option value="Starter Plan (500)">{lang === "hi" ? "स्टार्टर प्लान (₹500)" : "Starter Plan (₹500)"}</option>
-                        <option value="Full Growth Plan (999)">{lang === "hi" ? "फुल ग्रोथ प्लान (₹999)" : "Full Growth Plan (₹999)"}</option>
+                        <option value="Starter Local Setup">{lang === "hi" ? "स्टार्टर लोकल सेटअप" : "Starter Local Setup"}</option>
+                        <option value="Full Business Growth">{lang === "hi" ? "फुल बिज़नेस ग्रोथ प्लान" : "Full Business Growth Plan"}</option>
                         <option value="Business Website">{lang === "hi" ? "बिज़नेस वेबसाइट निर्माण" : "Business Website"}</option>
                         <option value="WhatsApp Automation">{lang === "hi" ? "व्हाट्सएप AI ऑटोमेशन" : "WhatsApp AI Automation"}</option>
                         <option value="Data / Other">{lang === "hi" ? "डेटा क्लीनिंग / अन्य सेवा" : "Data / Other Service"}</option>

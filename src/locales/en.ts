@@ -7,7 +7,7 @@ export const en = {
     automation: "AI & Automation",
     portfolio: "Portfolio",
     about: "About",
-    pricing: "Pricing",
+    pricing: "Growth Plans",
     contact: "Contact",
     blog: "Guides & Blog",
     developer: "Developer",
@@ -23,7 +23,7 @@ export const en = {
     ctaAudit: "Claim Free Business Audit",
     ctaServices: "Explore Services",
     callDirect: "Call Founder (+91 94158 48436)",
-    trustNote: "⚡ No Advance for Initial Audit • 100% Genuine Work • Direct Founder Support",
+    trustNote: "⚡ Free Initial Audit • 100% Genuine Work • Direct Founder Support",
     metrics: {
       gbpVerified: "Google Map Visibility",
       gbpVerifiedSub: "Accurate Pin & Verification",
@@ -45,8 +45,8 @@ export const en = {
     subtitle: "We believe in authentic partnership with Indian local business owners. Here is what we promise and what we never do.",
     cards: [
       {
-        title: "Transparent & Fixed Pricing",
-        desc: "Packages start at just ₹500. No hidden fees, no recurring surprise charges, and complete clarity on what is included.",
+        title: "Tailored Growth Plans",
+        desc: "Customized deliverables designed for your exact business requirements, with complete clarity on every milestone.",
         icon: "ShieldCheck",
       },
       {
@@ -78,7 +78,7 @@ export const en = {
       "Direct Call & WhatsApp click actions embedded on your listing",
     ],
     disclaimer: "Disclaimer: Google retains complete authority over profile verification and search rankings. Radhey Digital provides expert technical configuration and optimization.",
-    cta: "Start Your Profile Setup (From ₹500)",
+    cta: "Start Your Profile Setup",
   },
   beforeAfter: {
     badge: "The Radhey Digital Difference",
@@ -93,7 +93,7 @@ export const en = {
       },
       {
         title: "Customer Inquiries & Catalog Orders",
-        before: "Missing phone calls during busy rush hours. No photos or pricing online. Lost festive and peak sales opportunities.",
+        before: "Missing phone calls during busy rush hours. No photos or product catalogs online. Lost festive and peak sales opportunities.",
         after: "Instant 24/7 WhatsApp AI auto-reply sends menu, rates, and catalogs in 2 seconds. Every lead logged to your phone.",
         stat: "+40% WhatsApp Orders",
       },
@@ -121,20 +121,19 @@ export const en = {
     steps: [
       { num: "01", title: "Understand Your Business", desc: "We learn about your shop, clinic, or service, your customers, and your location." },
       { num: "02", title: "Free Audit & Recommendations", desc: "We review your current Google presence or website and pinpoint exact gaps." },
-      { num: "03", title: "Transparent Proposal", desc: "You receive a clear breakdown of deliverables and exact timeline before paying anything." },
+      { num: "03", title: "Action Plan Proposal", desc: "You receive a clear breakdown of deliverables and exact timeline before beginning." },
       { num: "04", title: "Implementation & Configuration", desc: "We configure your profile, build your web assets, and set up your communications." },
       { num: "05", title: "Testing & Handover", desc: "We test all map links, phone buttons, forms, and WhatsApp triggers thoroughly." },
       { num: "06", title: "Ongoing Support & Guidance", desc: "Post-launch support to help you manage reviews, updates, and customer inquiries." },
     ],
   },
   pricing: {
-    badge: "Honest Investment",
-    title: "Introductory Packages for Indian Businesses",
-    subtitle: "Affordable, transparent digital services designed for shop owners and startups.",
+    badge: "Service Packages",
+    title: "Growth Plans for Indian Local Businesses",
+    subtitle: "Structured, deliverable-focused packages designed to scale shops, clinics, and enterprises.",
     starter: {
       name: "Starter Setup",
-      price: "₹500",
-      type: "One-time initial fee",
+      type: "For Emerging Local Retail & Clinics",
       desc: "Ideal for local shops, grocery stores, and new clinics needing a verified Google presence.",
       features: [
         "Google Business Profile creation / claim",
@@ -150,9 +149,8 @@ export const en = {
     },
     growth: {
       name: "Full Business Setup & Growth",
-      price: "₹999",
       popularBadge: "Most Recommended",
-      type: "Comprehensive package",
+      type: "For Established Retail, Clinics & Academies",
       desc: "Complete digital presence for established retail, clinics, restaurants, and coaching centers.",
       features: [
         "Everything in Starter Setup",
@@ -169,8 +167,7 @@ export const en = {
     },
     custom: {
       name: "Custom Website & AI Solutions",
-      price: "Custom Quote",
-      type: "Based on requirements",
+      type: "For Scaling Multi-Location Brands",
       desc: "For businesses requiring full multi-page websites, AI WhatsApp chatbots, or e-commerce portals.",
       features: [
         "Next.js / React high-speed custom website",

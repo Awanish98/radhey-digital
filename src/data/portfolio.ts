@@ -81,7 +81,7 @@ export const portfolioData: PortfolioItem[] = [
     locationHi: "वाराणसी, उत्तर प्रदेश",
     highlightStat: "1.2s Fast Mobile Load • 2X Inquiries",
     challengeEn: "Admission inquiries were handled via paper forms. Students and parents lacked a single digital page detailing syllabus, faculty, and batch timings.",
-    challengeHi: "एडमिशन के समय कागजी पर्चियों से काम होता था। छात्र और अभिभावक फीस, बैच समय और फैकल्टी की जानकारी एक जगह नहीं देख पाते थे।",
+    challengeHi: "एडमिशन के समय कागजी पर्चियों से काम होता था। छात्र और अभिभावक कोर्स विवरण, बैच समय और फैकल्टी की जानकारी एक जगह नहीं देख पाते थे।",
     solutionEn: "High-speed bilingual landing page with downloadable syllabus, batch timing table, student inquiry form with instant WhatsApp alerts, and Google Maps pin.",
     solutionHi: "हिंदी और इंग्लिश में आधुनिक वेब पेज तैयार किया गया जिसमें बैच का समय, सिलेबस डाउनलोड और व्हाट्सएप इंक्वायरी फॉर्म जोड़ा गया।",
     resultsEn: [
