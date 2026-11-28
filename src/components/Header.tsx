@@ -177,6 +177,28 @@ export function Header() {
                   </div>
                 </Link>
 
+                <div className="pt-2 border-t border-surface-border/60 space-y-1">
+                  <Link
+                    href="/#growth-calculator"
+                    role="menuitem"
+                    onClick={() => setServicesOpen(false)}
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-primary hover:bg-emerald/10 hover:text-emerald transition-colors"
+                  >
+                    <Sparkles className="size-3.5 text-mint shrink-0" />
+                    <span>{lang === "hi" ? "ग्रोथ कैलकुलेटर (फ्री टूल)" : "Growth Calculator (Free Tool)"}</span>
+                  </Link>
+
+                  <Link
+                    href="/#audit-quiz"
+                    role="menuitem"
+                    onClick={() => setServicesOpen(false)}
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-primary hover:bg-emerald/10 hover:text-emerald transition-colors"
+                  >
+                    <MapPin className="size-3.5 text-emerald shrink-0" />
+                    <span>{lang === "hi" ? "60-सेकंड बिज़नेस टेस्ट" : "60-Second Business Diagnostic"}</span>
+                  </Link>
+                </div>
+
                 <div className="pt-2 border-t border-surface-border/60 flex items-center justify-between px-1">
                   <Link
                     href="/services"

@@ -21,6 +21,23 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 0% 80%, rgba(52, 211, 153, 0.04) 0%, transparent 50%);
+}
+
+/* Ambient grid & dot textures for premium depth */
+.bg-grid-ambient {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-dot-ambient {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Accessible keyboard focus states */
@@ -31,26 +48,40 @@ body {
 
 /* Glassmorphism helpers */
 .glass-panel {
-  background: rgba(15, 26, 21, 0.75);
+  background: rgba(15, 26, 21, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(24, 40, 33, 0.9);
 }
 
 .glass-panel-elevated {
-  background: rgba(18, 30, 25, 0.85);
+  background: rgba(18, 30, 25, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(34, 57, 47, 0.9);
+  border: 1px solid rgba(34, 57, 47, 0.95);
 }
 
 /* Subtle glow effects */
 .glow-emerald {
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.18);
 }
 
 .glow-emerald-lg {
-  box-shadow: 0 0 40px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 45px rgba(16, 185, 129, 0.28);
+}
+
+.glow-amber-subtle {
+  box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.15);
+}
+
+/* Animated subtle border shimmer */
+@keyframes border-shimmer {
+  0%, 100% { border-color: rgba(16, 185, 129, 0.25); }
+  50% { border-color: rgba(52, 211, 153, 0.6); }
+}
+
+.animate-border-shimmer {
+  animation: border-shimmer 4s ease-in-out infinite;
 }
 
 /* Custom scrollbar */

@@ -3,6 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ShieldCheck, UserCheck, CheckCircle2, MapPin, Zap } from "lucide-react";
+import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
 
 export function TrustSection() {
   const { lang, t } = useLanguage();
@@ -38,11 +39,12 @@ export function TrustSection() {
           </p>
         </div>
 
-        {/* 4 Trust Cards */}
+        {/* 4 Trust Cards with Spotlight Interactive Effect */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {t.trust.cards.map((card, idx) => (
-            <div
+            <SpotlightCard
               key={idx}
+              spotlightColor="rgba(16, 185, 129, 0.18)"
               className="p-6 rounded-2xl bg-surface-card border border-surface-border hover:border-emerald/40 hover:bg-surface-elevated/70 transition-all duration-300 space-y-4 group shadow-xl flex flex-col justify-between"
             >
               <div className="space-y-3">
@@ -66,7 +68,7 @@ export function TrustSection() {
                 <span className="size-1.5 rounded-full bg-emerald" />
                 <span>{lang === "hi" ? "राधे डिजिटल वादा" : "Radhey Digital Standard"}</span>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { servicesData, ServiceItem } from "@/data/services";
 import { MapPin, Globe, Search, ShoppingBag, MessageSquare, Bot, Cpu, FileSpreadsheet, Gauge, ArrowRight } from "lucide-react";
+import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
 
 interface ServicesGridProps {
   showViewAll?: boolean;
@@ -90,11 +91,12 @@ export function ServicesGrid({ showViewAll = true }: ServicesGridProps) {
           </div>
         </div>
 
-        {/* Services Grid */}
+        {/* Services Grid with Interactive Spotlight */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredServices.map((service) => (
-            <div
+            <SpotlightCard
               key={service.id}
+              spotlightColor="rgba(16, 185, 129, 0.16)"
               className="p-6 rounded-2xl bg-surface-card border border-surface-border hover:border-emerald/40 transition-all duration-300 flex flex-col justify-between space-y-5 shadow-lg group"
             >
               <div className="space-y-4">
@@ -142,7 +144,7 @@ export function ServicesGrid({ showViewAll = true }: ServicesGridProps) {
                   <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
 

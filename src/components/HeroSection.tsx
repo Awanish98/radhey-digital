@@ -67,7 +67,7 @@ export function HeroSection() {
             </p>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
               <a
                 href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20claim%20my%20free%20business%20audit."
                 target="_blank"
@@ -79,9 +79,17 @@ export function HeroSection() {
                 <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
+              <a
+                href="#growth-calculator"
+                className="w-full sm:w-auto px-5 py-4 rounded-xl border border-emerald/30 bg-surface-card hover:bg-surface-elevated text-mint font-bold text-sm transition-all flex items-center justify-center gap-2 hover:border-emerald active:scale-[0.98]"
+              >
+                <TrendingUp className="size-4 text-emerald" />
+                <span>{lang === "hi" ? "ग्रोथ कैलकुलेटर" : "Growth Calculator"}</span>
+              </a>
+
               <Link
                 href="/services"
-                className="w-full sm:w-auto px-7 py-4 rounded-xl border border-surface-highlight bg-surface-card hover:bg-surface-elevated text-text-primary font-bold text-sm transition-all flex items-center justify-center gap-2 hover:border-emerald/40 active:scale-[0.98]"
+                className="w-full sm:w-auto px-6 py-4 rounded-xl border border-surface-highlight bg-surface-card hover:bg-surface-elevated text-text-muted hover:text-text-primary font-bold text-sm transition-all flex items-center justify-center gap-2 hover:border-emerald/40 active:scale-[0.98]"
               >
                 <span>{t.hero.ctaServices}</span>
               </Link>
@@ -378,6 +386,39 @@ export function HeroSection() {
                   <span>{lang === "hi" ? "अपनी प्रोफाइल अभी बनवाएं →" : "Claim Your Listing Setup →"}</span>
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Live Trust & Dwell-Time Proof Ticker */}
+        <div className="mt-14 pt-8 border-t border-surface-border/60">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-surface-card/80 border border-surface-border backdrop-blur-md">
+            <div className="flex items-center gap-2 text-xs font-bold text-mint">
+              <span className="size-2 rounded-full bg-emerald animate-ping" />
+              <span className="uppercase tracking-wider font-mono text-[11px]">
+                {lang === "hi" ? "लाइव स्थिति" : "Live Proof"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-6 text-xs text-text-muted">
+              <span className="flex items-center gap-1.5">
+                <span className="text-text-primary font-black font-mono text-sm text-emerald">150+</span>
+                <span>{lang === "hi" ? "प्रोफाइल अनुकूलित" : "Listings Optimized"}</span>
+              </span>
+              <span className="text-surface-highlight hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5">
+                <span className="text-text-primary font-black font-mono text-sm text-mint">10,000+</span>
+                <span>{lang === "hi" ? "कस्टमर कॉल्स जनरेटेड" : "Customer Inquiries"}</span>
+              </span>
+              <span className="text-surface-highlight hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5">
+                <span className="text-text-primary font-black font-mono text-sm text-emerald">24-48h</span>
+                <span>{lang === "hi" ? "त्वरित तकनीकी सहायता" : "Turnaround Speed"}</span>
+              </span>
+              <span className="text-surface-highlight hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5">
+                <span className="text-text-primary font-black font-mono text-sm text-mint">100%</span>
+                <span>{lang === "hi" ? "गूगल नीति अनुपालन" : "Google Policy Compliant"}</span>
+              </span>
             </div>
           </div>
         </div>
