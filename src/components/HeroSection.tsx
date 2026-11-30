@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   ArrowRight,
@@ -241,8 +242,14 @@ export function HeroSection() {
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div className="flex items-start justify-between pb-3 border-b border-surface-border">
                     <div className="flex items-center gap-3">
-                      <div className="size-11 rounded-2xl bg-emerald/15 border border-emerald/30 text-emerald flex items-center justify-center font-black text-lg">
-                        RD
+                      <div className="size-11 rounded-2xl bg-surface-elevated border border-emerald/30 flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm">
+                        <Image
+                          src="/brand/logo-symbol.svg"
+                          alt="Radhey Digital"
+                          width={40}
+                          height={40}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
                       <div>
                         <h3 className="text-base font-bold text-text-primary flex items-center gap-1.5">
@@ -380,7 +387,7 @@ export function HeroSection() {
                   href="https://wa.me/919415848436?text=Hello%20Radhey%20Digital,%20I%20want%20to%20verify%20my%20business%20profile."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-highlight hover:bg-emerald hover:text-obsidian text-emerald font-bold text-xs transition-all border border-emerald/30 active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald/10 hover:bg-emerald hover:text-obsidian text-emerald font-extrabold text-xs sm:text-sm transition-all border border-emerald/40 shadow-sm active:scale-[0.98]"
                 >
                   <MessageSquare className="size-3.5" />
                   <span>{lang === "hi" ? "अपनी प्रोफाइल अभी बनवाएं →" : "Claim Your Listing Setup →"}</span>

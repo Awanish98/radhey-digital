@@ -33,130 +33,291 @@ SOFT_WHITE = "#F5F7F6"
 MUTED_GRAY = "#9CA9A3"
 
 # --- 1. SVG LOGOS ---
-# Standalone Symbol SVG: Geometric R + D merging with an ascending growth curve and location beacon
+# Standalone Symbol SVG: Modern Hex/Squircle Emblem with R+D Growth Vector & GPS Beacon
 SVG_SYMBOL = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <defs>
-    <linearGradient id="emGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" />
-      <stop offset="100%" stop-color="{MINT}" />
+    <!-- Background Shield Gradient: Rich Emerald Obsidian -->
+    <linearGradient id="rdShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072A1F"/>
+      <stop offset="45%" stop-color="#031610"/>
+      <stop offset="100%" stop-color="#010A07"/>
     </linearGradient>
-    <linearGradient id="darkBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{DARK_EMERALD}" />
-      <stop offset="100%" stop-color="{OBSIDIAN}" />
+
+    <!-- Border Specular Edge Gradient -->
+    <linearGradient id="rdBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.15"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="{PRIMARY_EMERALD}" flood-opacity="0.35"/>
+
+    <!-- Inner Radial Glow -->
+    <radialGradient id="rdCoreGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Emerald Primary Pillar Gradient -->
+    <linearGradient id="rdPillar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="25%" stop-color="{MINT}"/>
+      <stop offset="70%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <!-- 'R' Loop Gradient with High-Energy Arch -->
+    <linearGradient id="rdLoop" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="30%" stop-color="{MINT}"/>
+      <stop offset="75%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Dynamic Growth Leg Gradient -->
+    <linearGradient id="rdLeg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}"/>
+      <stop offset="60%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <!-- 'D' Outer Orbit Gradient -->
+    <linearGradient id="rdOrbitD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="{MINT}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <!-- Soft Drop Shadow Filter for Glyph Depth -->
+    <filter id="rdGlyphShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#010A07" flood-opacity="0.8"/>
+    </filter>
+
+    <!-- Beacon Specular Glow -->
+    <filter id="beaconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#F59E0B" flood-opacity="0.9"/>
     </filter>
   </defs>
-  
-  <!-- Outer Rounded Diamond / Shield Geometry -->
-  <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#darkBg)" stroke="{PRIMARY_EMERALD}" stroke-opacity="0.3" stroke-width="2"/>
-  
-  <!-- 'R' Stem & Loop -->
-  <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-        stroke="url(#emGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-  
-  <!-- 'D' Growth Arc & Location Pin Integration -->
-  <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-        stroke="{MINT}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        
-  <!-- Digital Connectivity Node / Map Beacon Core -->
-  <circle cx="56" cy="43" r="4.5" fill="{SOFT_WHITE}" filter="url(#glow)"/>
-  <circle cx="56" cy="43" r="8" stroke="{PRIMARY_EMERALD}" stroke-width="1.5" stroke-dasharray="2 2"/>
+
+  <!-- Ambient Glow Behind Shield -->
+  <rect x="7" y="7" width="86" height="86" rx="25" fill="{PRIMARY_EMERALD}" opacity="0.14" filter="url(#beaconGlow)"/>
+
+  <!-- Squircle Base Shield -->
+  <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdShield)" stroke="url(#rdBorder)" stroke-width="1.75"/>
+  <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdCoreGlow)"/>
+
+  <!-- Subtle Precision Tech Coordinate Grid Orbit -->
+  <circle cx="50" cy="50" r="35" stroke="{MINT}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- 'D' Growth Envelope Ribbon (Outer Forward Arc) -->
+  <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" 
+        stroke="url(#rdOrbitD)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- 'R' Vertical Pillar (Anchor of Trust) -->
+  <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" 
+        fill="url(#rdPillar)" filter="url(#rdGlyphShadow)"/>
+
+  <!-- 'R' Upper Loop (Energy Flow) -->
+  <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" 
+        stroke="url(#rdLoop)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#rdGlyphShadow)"/>
+
+  <!-- 'R' Ascending Growth Vector (Dynamic Scale Leg) -->
+  <path d="M48 56 L69 77" 
+        stroke="url(#rdLeg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#rdGlyphShadow)"/>
+
+  <!-- Maps Pin / Local Beacon Core (Google Maps Precision Node) -->
+  <circle cx="55" cy="41" r="3.5" fill="#FBBF24" filter="url(#beaconGlow)"/>
+  <circle cx="55" cy="41" r="7.5" stroke="#6EE7B7" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.85"/>
+
+  <!-- Apex Vector Node: Terminal Pulse -->
+  <circle cx="69" cy="77" r="2.5" fill="#6EE7B7"/>
 </svg>'''
 
 # Primary Horizontal Logo (Dark Surface)
-SVG_PRIMARY = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+SVG_PRIMARY = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" fill="none">
   <defs>
-    <linearGradient id="emGradH" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" />
-      <stop offset="100%" stop-color="{MINT}" />
+    <!-- Background Shield Gradient -->
+    <linearGradient id="rdShieldH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072A1F"/>
+      <stop offset="45%" stop-color="#031610"/>
+      <stop offset="100%" stop-color="#010A07"/>
     </linearGradient>
-    <linearGradient id="darkBgH" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{DARK_EMERALD}" />
-      <stop offset="100%" stop-color="{OBSIDIAN}" />
+    <linearGradient id="rdBorderH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.15"/>
     </linearGradient>
+    <linearGradient id="rdPillarH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="25%" stop-color="{MINT}"/>
+      <stop offset="70%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdLoopH" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="30%" stop-color="{MINT}"/>
+      <stop offset="75%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="rdLegH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}"/>
+      <stop offset="60%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdOrbitDH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="{MINT}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="beaconGlowH" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#F59E0B" flood-opacity="0.9"/>
+    </filter>
   </defs>
-  
-  <!-- Symbol -->
-  <g transform="translate(10, 5) scale(0.8)">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="url(#darkBgH)" stroke="{PRIMARY_EMERALD}" stroke-opacity="0.35" stroke-width="2"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="url(#emGradH)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="{MINT}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="{SOFT_WHITE}"/>
+
+  <!-- Scaled Symbol on Left -->
+  <g transform="translate(10, 4) scale(0.88)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdShieldH)" stroke="url(#rdBorderH)" stroke-width="1.75"/>
+    <circle cx="50" cy="50" r="35" stroke="{MINT}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="url(#rdOrbitDH)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="url(#rdPillarH)"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="url(#rdLoopH)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="url(#rdLegH)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#FBBF24" filter="url(#beaconGlowH)"/>
+    <circle cx="55" cy="41" r="7.5" stroke="#6EE7B7" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.85"/>
+    <circle cx="69" cy="77" r="2.5" fill="#6EE7B7"/>
   </g>
-  
-  <!-- Wordmark -->
-  <text x="104" y="44" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="{SOFT_WHITE}" letter-spacing="1">RADHEY<tspan fill="{PRIMARY_EMERALD}"> DIGITAL</tspan></text>
-  <text x="105" y="65" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="{MUTED_GRAY}" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
+
+  <!-- Refined Modern Wordmark -->
+  <text x="110" y="48" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="900" fill="{SOFT_WHITE}" letter-spacing="1.2">RADHEY<tspan fill="{PRIMARY_EMERALD}"> DIGITAL</tspan></text>
+  <circle cx="375" cy="40" r="3.5" fill="{PRIMARY_EMERALD}"/>
+  <text x="111" y="70" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700" fill="{MUTED_GRAY}" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
 </svg>'''
 
 # Light Background Version
-SVG_LIGHT = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+SVG_LIGHT = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" fill="none">
   <defs>
-    <linearGradient id="emGradL" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#10B981" />
+    <!-- Background Shield Gradient: Soft Emerald Mist for Light Surface -->
+    <linearGradient id="rdShieldL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F5EE"/>
+      <stop offset="60%" stop-color="#D4EDE0"/>
+      <stop offset="100%" stop-color="#C2E5D3"/>
+    </linearGradient>
+    <linearGradient id="rdBorderL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="rdPillarL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="40%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="rdLoopL" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="40%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdLegL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="60%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="rdOrbitDL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.4"/>
     </linearGradient>
   </defs>
-  
-  <!-- Symbol -->
-  <g transform="translate(10, 5) scale(0.8)">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="#E6F4EA" stroke="#059669" stroke-opacity="0.4" stroke-width="2"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="url(#emGradL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="#047857"/>
+
+  <!-- Scaled Symbol on Left -->
+  <g transform="translate(10, 4) scale(0.88)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdShieldL)" stroke="url(#rdBorderL)" stroke-width="1.75"/>
+    <circle cx="50" cy="50" r="35" stroke="#047857" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="url(#rdOrbitDL)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="url(#rdPillarL)"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="url(#rdLoopL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="url(#rdLegL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#D97706"/>
+    <circle cx="55" cy="41" r="7.5" stroke="#047857" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.85"/>
+    <circle cx="69" cy="77" r="2.5" fill="#047857"/>
   </g>
-  
-  <!-- Wordmark -->
-  <text x="104" y="44" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#0F172A" letter-spacing="1">RADHEY<tspan fill="#059669"> DIGITAL</tspan></text>
-  <text x="105" y="65" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
+
+  <!-- Light Wordmark -->
+  <text x="110" y="48" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="900" fill="#0F172A" letter-spacing="1.2">RADHEY<tspan fill="#047857"> DIGITAL</tspan></text>
+  <circle cx="375" cy="40" r="3.5" fill="#047857"/>
+  <text x="111" y="70" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
 </svg>'''
 
 # Monochrome Version (Black & White for single-color print)
-SVG_MONO = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
-  <g transform="translate(10, 5) scale(0.8)">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="#000000"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="#FFFFFF"/>
+SVG_MONO = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" fill="none">
+  <g transform="translate(10, 4) scale(0.88)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="#000000"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="#FFFFFF"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#FFFFFF"/>
+    <circle cx="69" cy="77" r="2.5" fill="#FFFFFF"/>
   </g>
-  <text x="104" y="44" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#000000" letter-spacing="1">RADHEY DIGITAL</text>
-  <text x="105" y="65" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#4B5563" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
+  <text x="110" y="48" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="900" fill="#000000" letter-spacing="1.2">RADHEY DIGITAL</text>
+  <text x="111" y="70" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
 </svg>'''
 
 # Stacked Logo Version
-SVG_STACKED = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+SVG_STACKED = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
   <defs>
-    <linearGradient id="emGradS" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" />
-      <stop offset="100%" stop-color="{MINT}" />
+    <linearGradient id="rdShieldS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072A1F"/>
+      <stop offset="45%" stop-color="#031610"/>
+      <stop offset="100%" stop-color="#010A07"/>
     </linearGradient>
-    <linearGradient id="darkBgS" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{DARK_EMERALD}" />
-      <stop offset="100%" stop-color="{OBSIDIAN}" />
+    <linearGradient id="rdBorderS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.15"/>
     </linearGradient>
+    <linearGradient id="rdPillarS" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="25%" stop-color="{MINT}"/>
+      <stop offset="70%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdLoopS" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="30%" stop-color="{MINT}"/>
+      <stop offset="75%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="rdLegS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{MINT}"/>
+      <stop offset="60%" stop-color="{PRIMARY_EMERALD}"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdOrbitDS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{PRIMARY_EMERALD}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="{MINT}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="beaconGlowS" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#F59E0B" flood-opacity="0.9"/>
+    </filter>
   </defs>
-  
+
   <!-- Symbol Centered -->
-  <g transform="translate(50, 15)">
-    <rect x="6" y="6" width="88" height="88" rx="24" fill="url(#darkBgS)" stroke="{PRIMARY_EMERALD}" stroke-opacity="0.35" stroke-width="2"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="url(#emGradS)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="{MINT}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="{SOFT_WHITE}"/>
+  <g transform="translate(70, 16)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdShieldS)" stroke="url(#rdBorderS)" stroke-width="1.75"/>
+    <circle cx="50" cy="50" r="35" stroke="{MINT}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="url(#rdOrbitDS)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="url(#rdPillarS)"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="url(#rdLoopS)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="url(#rdLegS)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#FBBF24" filter="url(#beaconGlowS)"/>
+    <circle cx="55" cy="41" r="7.5" stroke="#6EE7B7" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.85"/>
+    <circle cx="69" cy="77" r="2.5" fill="#6EE7B7"/>
   </g>
-  
+
   <!-- Wordmark Centered -->
-  <text x="100" y="145" text-anchor="middle" font-family="'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="{SOFT_WHITE}" letter-spacing="1">RADHEY<tspan fill="{PRIMARY_EMERALD}"> DIGITAL</tspan></text>
-  <text x="100" y="165" text-anchor="middle" font-family="'Inter', 'Segoe UI', sans-serif" font-size="9" font-weight="600" fill="{MUTED_GRAY}" letter-spacing="2">LOCAL BUSINESS GROWTH</text>
+  <text x="120" y="160" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="900" fill="{SOFT_WHITE}" letter-spacing="1.2">RADHEY<tspan fill="{PRIMARY_EMERALD}"> DIGITAL</tspan></text>
+  <text x="120" y="185" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="{MUTED_GRAY}" letter-spacing="2.4">LOCAL BUSINESS GROWTH</text>
 </svg>'''
 
 # Save SVGs

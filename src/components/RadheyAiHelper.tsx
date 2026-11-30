@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   MessageSquare,
@@ -662,8 +663,14 @@ export function RadheyAiModal({ isOpen, onClose }: RadheyAiModalProps) {
       {/* Chat Window Header */}
       <div className="p-3.5 sm:p-4 bg-surface-elevated/95 border-b border-surface-border flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="relative size-10 rounded-2xl bg-emerald/20 border border-emerald/40 flex items-center justify-center text-emerald shadow-inner shrink-0">
-            <Bot className="size-5" />
+          <div className="relative size-10 rounded-2xl bg-surface-card border border-emerald/40 flex items-center justify-center p-1 shadow-sm shrink-0 overflow-hidden">
+            <Image
+              src="/brand/logo-symbol.svg"
+              alt="Radhey AI"
+              width={36}
+              height={36}
+              className="w-full h-full object-contain"
+            />
             <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald border-2 border-surface-elevated" />
           </div>
           <div className="min-w-0">
@@ -671,8 +678,8 @@ export function RadheyAiModal({ isOpen, onClose }: RadheyAiModalProps) {
               <h3 className="text-xs sm:text-sm font-extrabold text-text-primary tracking-tight truncate">
                 {lang === "hi" ? "राधेश्याम AI सहायक" : "Radhey AI Assistant"}
               </h3>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald/20 text-emerald font-bold shrink-0">
-                RD
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald/15 text-emerald font-extrabold shrink-0 border border-emerald/25">
+                AI 24/7
               </span>
             </div>
             <p className="text-[10px] text-text-muted flex items-center gap-1 truncate">

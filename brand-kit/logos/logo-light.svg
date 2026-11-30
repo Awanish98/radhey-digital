@@ -1,22 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" fill="none">
   <defs>
-    <linearGradient id="emGradL" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#10B981" />
+    <!-- Background Shield Gradient: Soft Emerald Mist for Light Surface -->
+    <linearGradient id="rdShieldL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F5EE"/>
+      <stop offset="60%" stop-color="#D4EDE0"/>
+      <stop offset="100%" stop-color="#C2E5D3"/>
+    </linearGradient>
+    <linearGradient id="rdBorderL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="rdPillarL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="40%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="rdLoopL" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="40%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="rdLegL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="60%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="rdOrbitDL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.4"/>
     </linearGradient>
   </defs>
-  
-  <!-- Symbol -->
-  <g transform="translate(10, 5) scale(0.8)">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="#E6F4EA" stroke="#059669" stroke-opacity="0.4" stroke-width="2"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="url(#emGradL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="#047857"/>
+
+  <!-- Scaled Symbol on Left -->
+  <g transform="translate(10, 4) scale(0.88)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="url(#rdShieldL)" stroke="url(#rdBorderL)" stroke-width="1.75"/>
+    <circle cx="50" cy="50" r="35" stroke="#047857" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="url(#rdOrbitDL)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="url(#rdPillarL)"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="url(#rdLoopL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="url(#rdLegL)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#D97706"/>
+    <circle cx="55" cy="41" r="7.5" stroke="#047857" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.85"/>
+    <circle cx="69" cy="77" r="2.5" fill="#047857"/>
   </g>
-  
-  <!-- Wordmark -->
-  <text x="104" y="44" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#0F172A" letter-spacing="1">RADHEY<tspan fill="#059669"> DIGITAL</tspan></text>
-  <text x="105" y="65" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
+
+  <!-- Light Wordmark -->
+  <text x="110" y="48" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="900" fill="#0F172A" letter-spacing="1.2">RADHEY<tspan fill="#047857"> DIGITAL</tspan></text>
+  <circle cx="375" cy="40" r="3.5" fill="#047857"/>
+  <text x="111" y="70" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
 </svg>

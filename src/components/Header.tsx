@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import { BrandLogo } from "@/components/BrandLogo";
 import { MessageSquare, Phone, Menu, X, ChevronDown, Globe, Sparkles, MapPin, Zap, Code2, ArrowUpRight, Sun, Moon } from "lucide-react";
 
 export function Header() {
@@ -42,26 +43,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-surface-border bg-obsidian/90 backdrop-blur-xl transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-emerald rounded-xl">
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-surface-card border border-emerald/40 flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(16,185,129,0.25)] group-hover:border-emerald transition-all group-hover:scale-105">
-            <Image
-              src="/brand/logo-symbol.svg"
-              alt="Radhey Digital Emblem"
-              width={40}
-              height={40}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-extrabold tracking-tight text-text-primary leading-tight flex items-center gap-1.5">
-              RADHEY <span className="text-emerald">DIGITAL</span>
-            </span>
-            <span className="text-[10px] font-semibold text-text-muted tracking-wider uppercase">
-              {lang === "hi" ? "लोकल बिज़नेस ग्रोथ" : "Local Business Tech"}
-            </span>
-          </div>
-        </Link>
+        {/* Upgraded High-Impact Brand Logo */}
+        <BrandLogo size="md" />
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-text-muted">

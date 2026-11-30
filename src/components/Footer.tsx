@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Phone, MessageSquare, MapPin, Mail, ArrowUpRight, ShieldCheck, CheckCircle2, Code2 } from "lucide-react";
 
 export function Footer() {
@@ -18,14 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-surface-border">
           {/* Brand Info & Mission (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-surface-card border border-emerald/40 flex items-center justify-center p-1">
-                <Image src="/brand/logo-symbol.svg" alt="Radhey Digital" width={32} height={32} />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-text-primary">
-                RADHEY <span className="text-emerald">DIGITAL</span>
-              </span>
-            </Link>
+            <BrandLogo size="lg" />
 
             <p className="text-sm text-text-muted max-w-sm leading-relaxed">
               {t.footer.tagline}

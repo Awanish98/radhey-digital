@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
-  <g transform="translate(10, 5) scale(0.8)">
-    <rect x="6" y="6" width="88" height="88" rx="22" fill="#000000"/>
-    <path d="M28 26 V74 M28 26 H46 C56 26 56 46 46 46 H28 M44 46 L60 74" 
-          stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M46 26 H56 C74 26 74 60 56 60 H52" 
-          stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="56" cy="43" r="4" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" fill="none">
+  <g transform="translate(10, 4) scale(0.88)">
+    <rect x="5" y="5" width="90" height="90" rx="25" fill="#000000"/>
+    <path d="M47 22 C69 22 79 34 79 50 C79 66 69 78 47 78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25 28 C25 25.2 27.2 23 30 23 H36 C38.8 23 41 25.2 41 28 V72 C41 74.8 38.8 77 36 77 H30 C27.2 77 25 74.8 25 72 Z" fill="#FFFFFF"/>
+    <path d="M38 23 H56 C67 23 74 30 74 41 C74 52 67 59 56 59 H38" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 56 L69 77" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="41" r="3.5" fill="#FFFFFF"/>
+    <circle cx="69" cy="77" r="2.5" fill="#FFFFFF"/>
   </g>
-  <text x="104" y="44" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#000000" letter-spacing="1">RADHEY DIGITAL</text>
-  <text x="105" y="65" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#4B5563" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
+  <text x="110" y="48" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="900" fill="#000000" letter-spacing="1.2">RADHEY DIGITAL</text>
+  <text x="111" y="70" font-family="'Inter', system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" letter-spacing="2.8">LOCAL BUSINESS GROWTH &amp; TECH</text>
 </svg>
